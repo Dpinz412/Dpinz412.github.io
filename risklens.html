@@ -1,151 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Pinzon | RiskLens</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RiskLens Decision-Support Prototype | Daniel Pinzon</title>
+    <meta name="description" content="Graduate practicum case study for RiskLens, a financial risk decision-support prototype combining document retrieval and deterministic KPI calculations.">
+    <link rel="canonical" href="https://dpinz412.github.io/risklens.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RiskLens Decision-Support Prototype">
+    <meta property="og:description" content="A graduate practicum combining RAG-based document analysis with deterministic financial KPI calculations, evaluated in a bounded pilot.">
+    <meta property="og:url" content="https://dpinz412.github.io/risklens.html">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="risklens-page">
-    <header>
-        <div class="nav">
-            <div class="nav-title">Daniel Pinzon</div>
-            <nav class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="projects.html">Projects</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-        </div>
+<body data-page="work">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary navigation">
+            <a class="brand" href="index.html" aria-label="Daniel Pinzon, home"><span class="brand-mark" aria-hidden="true"></span><span>Daniel Pinzon</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links" aria-label="Open menu" data-nav-toggle><span class="nav-toggle-lines" aria-hidden="true"></span></button>
+            <div class="nav-links" id="primary-links" data-nav-panel data-open="false">
+                <a href="index.html" data-nav-link="home">Home</a>
+                <a href="work.html" data-nav-link="work">Work</a>
+                <a href="about.html" data-nav-link="about">About</a>
+                <a href="contact.html" data-nav-link="contact">Contact</a>
+            </div>
+        </nav>
     </header>
 
-    <main>
-        <section id="risklens">
-            <div class="reveal">
-                <h1 class="about-title">RiskLens</h1>
+    <main id="main" tabindex="-1">
+        <header class="compact-case-hero">
+            <div class="shell compact-case-heading">
+                <div>
+                    <span class="status status-pilot">Graduate practicum · Bounded pilot</span>
+                    <span class="eyebrow">Financial risk decision support</span>
+                    <h1>RiskLens</h1>
+                    <p class="lede">Our team combined natural-language document analysis with deterministic KPI calculations so financial risk questions could be answered with narrative context and quantified support.</p>
+                </div>
+                <dl class="project-facts project-facts-hero">
+                    <div><dt>Context</dt><dd>Graduate team practicum</dd></div>
+                    <div><dt>My focus</dt><dd>KPI pipelines · validation · architecture</dd></div>
+                    <div><dt>Stack</dt><dd>Python · pandas · RAG · local storage</dd></div>
+                    <div><dt>Pilot</dt><dd>16 selected cases</dd></div>
+                </dl>
             </div>
-            <div class="risklens-body">
-                <div class="eyebrow">RAG Chatbot for Automating 10-K Risk and KPI Analysis</div>
+        </header>
 
-                <div class="risklens-section">
-                    <h2>Overview</h2>
-                    <p>RiskLens is a chatbot built on a retrieval-augmented generation (RAG) architecture to automate 10-K analysis. It retrieves evidence directly from SEC filings, computes KPIs from XBRL data, and returns cited answers that are faster and more reliable than manual review or general-purpose AI.</p>
-                    <p>The system is designed to reduce hallucinations by grounding responses in retrieved 10-K text and reproducible KPI calculations, while improving speed, accuracy, and consistency across companies and years.</p>
+        <section class="section case-snapshot">
+            <div class="shell case-snapshot-grid">
+                <div class="case-snapshot-copy">
+                    <span class="eyebrow">The case in brief</span>
+                    <h2>Separate interpretation from calculation, then combine the result.</h2>
+                    <p>Financial risk questions span filings, narrative disclosures, financial statements, ratios, and historical comparisons. Language models can help retrieve and synthesize text, but numerical answers need consistent source selection and explicit formulas.</p>
+                    <div class="case-signal-grid">
+                        <article><strong>Risk engine</strong><span>Retrieves and synthesizes qualitative filing context.</span></article>
+                        <article><strong>KPI engine</strong><span>Calculates from structured financial data using deterministic logic.</span></article>
+                        <article><strong>Answer layer</strong><span>Returns the relevant narrative, calculations, and visuals together.</span></article>
+                    </div>
                 </div>
+                <figure class="media-frame case-hero-media">
+                    <img src="architect.png" width="1068" height="318" alt="RiskLens flow: a user question enters a query router, which sends requests to a document risk engine, a structured KPI engine, or both before producing an answer and visuals">
+                    <figcaption>Routing protects the difference between interpretation and calculation.</figcaption>
+                </figure>
+            </div>
+        </section>
 
-                <div class="risklens-section">
-                    <h2>The Problem</h2>
-                    <p>10-K analysis is slow, manual, and inconsistent.</p>
-                    <p>Analysts often spend hours:</p>
-                    <ul>
-                        <li>Searching dense filings to find relevant risk disclosures</li>
-                        <li>Comparing Item 1A risk language year over year</li>
-                        <li>Extracting and calculating KPIs from XBRL tables manually</li>
-                        <li>Writing summaries without a clean audit trail back to the source text</li>
-                    </ul>
-                    <p>This creates delays, increases cost, and makes it hard to scale across multiple companies and periods.</p>
+        <section class="section case-proof-band dark">
+            <div class="shell case-proof-grid">
+                <div><span class="eyebrow">My contribution</span><strong>KPI pipelines</strong><p>Developed and refined deterministic calculations using XBRL-derived financial data.</p></div>
+                <div><span class="eyebrow">My contribution</span><strong>Validation</strong><p>Supported pilot design, result checking, and clear communication of limitations.</p></div>
+                <div><span class="eyebrow">My contribution</span><strong>Architecture</strong><p>Contributed to query routing and system design decisions within the team.</p></div>
+            </div>
+        </section>
+
+        <section class="section disclosure-section">
+            <div class="shell disclosure-heading">
+                <div>
+                    <span class="eyebrow">Optional detail</span>
+                    <h2>Explore the validation and prototype.</h2>
                 </div>
+                <p>The project was a graduate prototype. Results below remain bounded to the work we actually completed.</p>
+            </div>
+            <div class="shell case-disclosures">
+                <details class="case-disclosure">
+                    <summary>
+                        <span><strong>Implemented capabilities and limits</strong><small>What the prototype did, and what remained future work</small></span>
+                    </summary>
+                    <div class="disclosure-body">
+                        <div class="table-scroll">
+                            <table class="truth-table">
+                                <thead><tr><th>Capability</th><th>Status</th><th>Scope</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Natural-language query routing</td><td>Implemented</td><td>Demonstrated in the practicum interface</td></tr>
+                                    <tr><td>RAG-based filing analysis</td><td>Implemented</td><td>Bounded to selected documents and companies</td></tr>
+                                    <tr><td>Structured KPI calculations</td><td>Implemented</td><td>Validated against selected cases</td></tr>
+                                    <tr><td>Commercial production use</td><td>Not included</td><td>Graduate prototype only</td></tr>
+                                    <tr><td>Enterprise coverage, monitoring, and governance</td><td>Future work</td><td>Would require production architecture and validation</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </details>
+                <details class="case-disclosure">
+                    <summary>
+                        <span><strong>Pilot result and modeled impact</strong><small>Approximately 94% across 16 selected cases</small></span>
+                    </summary>
+                    <div class="disclosure-body">
+                        <p>We evaluated 16 selected cases spanning four pharmaceutical companies and four years. The prototype produced approximately 94% accuracy against that chosen validation set. This was a small practicum pilot, not a production SLA or a benchmark beyond the tested cases.</p>
+                        <p>Interview and pilot modeling suggested that the targeted task could move from roughly two hours to 30 minutes. Under our assumptions, that equated to a modeled 390 hours and approximately $28,000 per analyst per year. These were scenario estimates, not realized savings.</p>
+                    </div>
+                </details>
+                <details class="case-disclosure">
+                    <summary>
+                        <span><strong>Watch the prototype walkthrough</strong><small>A short demonstration of the practicum interface</small></span>
+                    </summary>
+                    <div class="disclosure-body">
+                        <figure class="media-frame">
+                            <video controls preload="metadata" poster="risklens.png" width="960" height="544">
+                                <source src="risklens.mp4" type="video/mp4">
+                                Your browser cannot play the embedded video. The project summary above contains the core content.
+                            </video>
+                            <p class="microcopy" data-media-fallback hidden>The demo could not be loaded. Review the architecture and implemented-capabilities sections above.</p>
+                            <figcaption>Short interface demonstration.</figcaption>
+                        </figure>
+                    </div>
+                </details>
+            </div>
+        </section>
 
-                <div class="risklens-section">
-                    <h2>The Solution</h2>
-                    <p>RiskLens combines two ideas into a single workflow:</p>
-                    <ul>
-                        <li><strong>RAG for grounded risk analysis</strong> - Instead of relying on the model's memory, RiskLens retrieves the most relevant Item 1A passages from a curated, year-aligned corpus and uses those passages as the evidence for the answer. This produces verifiable, cited outputs and reduces hallucinations.</li>
-                        <li><strong>Structured KPI computation from XBRL</strong> - KPIs are computed directly from SEC XBRL data stored locally. The model does not "guess" numbers. It summarizes results that come from reproducible calculations.</li>
-                    </ul>
-                    <p>The result is a chatbot that can answer risk and KPI questions in plain English, with citations back to the filing text and consistent KPI definitions.</p>
+        <section class="section compact-cta band-signal">
+            <div class="shell compact-cta-grid">
+                <div>
+                    <span class="eyebrow">Continue exploring</span>
+                    <h2>See how I structure relationship data into a deployed application.</h2>
                 </div>
-
-                <div class="risklens-section">
-                    <h2>What RiskLens Does</h2>
-                    <ul>
-                        <li>Answers analyst questions using a RAG-based retrieval workflow grounded in SEC filings</li>
-                        <li>Returns audit-ready citations that link insights back to 10-K evidence</li>
-                        <li>Detects year-over-year changes in Item 1A risk disclosures</li>
-                        <li>Computes financial KPIs directly from SEC XBRL to ensure numeric consistency</li>
-                        <li>Produces plain-English summaries and visuals for faster review</li>
-                    </ul>
-                </div>
-
-                <div class="risklens-section">
-                    <h2>Architecture Overview</h2>
-                    <p>RiskLens is a RAG chatbot with a smart router and two specialized engines.</p>
-                    <p>When a user asks a question, the router classifies intent and routes the request to one of the following:</p>
-                    <img class="risklens-arch-image" src="architect.png" alt="RiskLens architecture diagram">
-                    <ul>
-                        <li><strong>Risk engine (RAG + YOY)</strong> - Retrieves top-matching Item 1A passages from a year-aligned risk corpus, identifies year-over-year changes, and sends evidence to the LLM for a cited summary.</li>
-                        <li><strong>KPI engine (structured data)</strong> - Queries locally stored KPI tables derived from SEC XBRL data, computes trends and comparisons, and returns reproducible numeric results.</li>
-                    </ul>
-                    <p>The LLM is used only as a synthesis layer. It combines retrieved evidence and computed KPIs to generate answers and visuals, with citations that trace back to the original filings.</p>
-                    <p>This design reduces hallucinations, improves accuracy, and returns answers in seconds.</p>
-                </div>
-
-                <div class="risklens-section">
-                    <h2>Pilot and Validation</h2>
-                    <p>RiskLens was piloted using 10-K filings from four large-cap US pharmaceutical companies across four fiscal years.</p>
-                    <ul>
-                        <li>16 analyst-style test cases covering risk, KPI, and hybrid questions</li>
-                        <li>Overall accuracy of approximately 94 percent</li>
-                        <li>Each query completed in seconds, enabling rapid review and comparison</li>
-                    </ul>
-                    <p>The pilot showed strong performance in retrieving the correct Item 1A evidence, detecting meaningful year-over-year changes, and producing KPI outputs consistent with XBRL-based calculations.</p>
-                </div>
-
-                <div class="risklens-section">
-                    <h2>Impact</h2>
-                    <p>Based on analyst interviews and pilot results:</p>
-                    <ul>
-                        <li>Manual 10-K review time reduced from roughly 2 hours per day to 30 minutes</li>
-                        <li>Approximately 390 analyst hours saved per year</li>
-                        <li>Estimated productivity gain of about $28,000 per analyst annually</li>
-                    </ul>
-                    <p>The time saved shifts effort away from searching and copy-pasting toward higher-value analysis such as modeling, valuation, and deeper risk assessment.</p>
-                </div>
-
-                <div class="risklens-section">
-                    <h2>My Role</h2>
-                    <p>This was a team project developed as part of a graduate practicum.</p>
-                    <p>My primary contributions included:</p>
-                    <ul>
-                        <li>Designing and implementing KPI computation from SEC XBRL data</li>
-                        <li>Building reproducible pipelines with validation controls</li>
-                        <li>Defining metric logic, consistency checks, and data outputs</li>
-                        <li>Contributing to system architecture and analytical framing</li>
-                    </ul>
-                </div>
-
-                <div class="risklens-section">
-                    <h2>Tech Stack</h2>
-                    <ul>
-                        <li>Python with pandas for data processing and analytics</li>
-                        <li>Local storage for structured and unstructured datasets</li>
-                        <li>Retrieval pipeline with embeddings to support RAG over Item 1A text</li>
-                        <li>Modular, file-based design for transparency and auditability</li>
-                    </ul>
-                    <p>Code is currently private. Documentation, architecture details, and examples are available upon request.</p>
-                </div>
-
-                <div class="risklens-media">
-                    <video controls>
-                        <source src="risklens.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-
-                <div class="risklens-actions">
-                    <a class="top-callout-link" href="projects.html#projects">Back to Projects</a>
+                <div class="button-row">
+                    <a class="button button-dark" href="relationship-application.html">Next case</a>
+                    <a class="button" href="work.html">All work</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="contact-footer">
-        <p>Daniel Pinzon | 2026</p>
-        <div class="footer-socials">
-            <span class="footer-socials-label">Socials:</span>
-            <a href="https://www.linkedin.com/in/danielpinzongaleano" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/Dpinz412" target="_blank" rel="noopener">GitHub</a>
+    <footer class="site-footer">
+        <div class="shell footer-grid">
+            <p>Daniel Pinzon © <span data-year>2026</span> · Data, analytics, and internal products.</p>
+            <div class="footer-links"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
         </div>
     </footer>
+    <script defer src="site.js"></script>
 </body>
 </html>
