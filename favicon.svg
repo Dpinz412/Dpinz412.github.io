@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Daniel Pinzon">
+  <rect width="64" height="64" rx="8" fill="#f4f1ea"/>
+  <rect x="12" y="13" width="29" height="29" rx="3" fill="#2f6bd2" transform="rotate(8 26.5 27.5)"/>
+  <rect x="28" y="29" width="24" height="24" rx="2" fill="#d9ff57" transform="rotate(8 40 41)"/>
+</svg>
